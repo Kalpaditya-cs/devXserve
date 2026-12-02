@@ -10,7 +10,7 @@ A self-hosted, browser-accessible multi-developer cloud IDE platform engineered 
 
 Instead of handing contractors full repository access or production API keys, **devXserve** isolates each developer inside a hardened, non-root Debian container backed by a **Zero-Presence Architecture**—restricted code, backend secrets, and Git history physically never exist inside contractor workspaces.
 
-> **Demo Walkthrough:** _[Add your 60–90 second Loom / Unlisted YouTube demo link here]_
+> **Demo Walkthrough:** 
 
 ---
 
