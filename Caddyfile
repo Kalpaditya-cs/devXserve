@@ -1,0 +1,30 @@
+:8000 {
+    handle /api/* {
+        reverse_proxy internal-api:3000
+    }
+
+    redir /fe-dev1 /fe-dev1/ 308
+    handle_path /fe-dev1/* {
+        reverse_proxy fe-dev1:8080
+    }
+
+    redir /fe-dev2 /fe-dev2/ 308
+    handle_path /fe-dev2/* {
+        reverse_proxy fe-dev2:8080
+    }
+
+    redir /fe-manager /fe-manager/ 308
+    handle_path /fe-manager/* {
+        reverse_proxy fe-manager:8080
+    }
+
+    redir /be-dev /be-dev/ 308
+    handle_path /be-dev/* {
+        reverse_proxy be-dev:8080
+    }
+
+    redir /admin /admin/ 308
+    handle_path /admin/* {
+        reverse_proxy project-admin:8080
+    }
+}

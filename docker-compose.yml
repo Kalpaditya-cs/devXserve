@@ -1,0 +1,142 @@
+services:
+  router:
+    image: caddy:2-alpine
+    container_name: devxserve-router
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+  internal-api:
+    image: digitalsafety-devxserve:v1
+    container_name: devxserve-internal-api
+    restart: unless-stopped
+    init: true
+    entrypoint: ["/usr/local/bin/internal-api-entrypoint.sh"]
+    environment:
+      - GIT_REPO_URL=${GIT_REPO_URL}
+      - GIT_TOKEN=${GIT_TOKEN}
+      - GIT_BRANCH=main
+    volumes:
+      - ./internal-api-workspace:/home/devuser/workspace
+      - /home/devuser/workspace/node_modules
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  fe-dev1:
+    image: digitalsafety-devxserve:v1
+    container_name: devxserve-fe-dev1
+    restart: unless-stopped
+    init: true
+    environment:
+      - PASSWORD=${FE_DEV1_PASSWORD}
+      - ROLE_LABEL=Frontend Dev 1
+      - GIT_REPO_URL=${GIT_REPO_URL}
+      - GIT_TOKEN=${GIT_TOKEN}
+      - GIT_BRANCH=fe-dev1
+      - GIT_USER_NAME=Frontend Dev 1
+      - GIT_USER_EMAIL=fe-dev1@devxserve.local
+      - ALLOW_GIT_PUSH=${ALLOW_GIT_PUSH}
+      - NEXT_ASSET_PREFIX=/fe-dev1/proxy/3000
+      - INTERNAL_API_URL=http://internal-api:3000
+    volumes:
+      - ./workspaces/fe-dev1:/home/devuser/workspace
+      - /home/devuser/workspace/node_modules
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  fe-dev2:
+    image: digitalsafety-devxserve:v1
+    container_name: devxserve-fe-dev2
+    restart: unless-stopped
+    init: true
+    environment:
+      - PASSWORD=${FE_DEV2_PASSWORD}
+      - ROLE_LABEL=Frontend Dev 2
+      - GIT_REPO_URL=${GIT_REPO_URL}
+      - GIT_TOKEN=${GIT_TOKEN}
+      - GIT_BRANCH=fe-dev2
+      - GIT_USER_NAME=Frontend Dev 2
+      - GIT_USER_EMAIL=fe-dev2@devxserve.local
+      - ALLOW_GIT_PUSH=${ALLOW_GIT_PUSH}
+      - NEXT_ASSET_PREFIX=/fe-dev2/proxy/3000
+      - INTERNAL_API_URL=http://internal-api:3000
+    volumes:
+      - ./workspaces/fe-dev2:/home/devuser/workspace
+      - /home/devuser/workspace/node_modules
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  fe-manager:
+    image: digitalsafety-devxserve:v1
+    container_name: devxserve-fe-manager
+    restart: unless-stopped
+    init: true
+    environment:
+      - PASSWORD=${FE_MANAGER_PASSWORD}
+      - ROLE_LABEL=Frontend Manager
+      - GIT_REPO_URL=${GIT_REPO_URL}
+      - GIT_TOKEN=${GIT_TOKEN}
+      - GIT_BRANCH=fe-manager
+      - GIT_USER_NAME=Frontend Manager
+      - GIT_USER_EMAIL=fe-manager@devxserve.local
+      - ALLOW_GIT_PUSH=${ALLOW_GIT_PUSH}
+      - NEXT_ASSET_PREFIX=/fe-manager/proxy/3000
+      - INTERNAL_API_URL=http://internal-api:3000
+    volumes:
+      - ./workspaces/fe-manager:/home/devuser/workspace
+      - /home/devuser/workspace/node_modules
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  be-dev:
+    image: digitalsafety-devxserve:v1
+    container_name: devxserve-be-dev
+    restart: unless-stopped
+    init: true
+    environment:
+      - PASSWORD=${BE_DEV_PASSWORD}
+      - ROLE_LABEL=Backend Dev
+      - GIT_REPO_URL=${GIT_REPO_URL}
+      - GIT_TOKEN=${GIT_TOKEN}
+      - GIT_BRANCH=be-dev
+      - GIT_USER_NAME=Backend Dev
+      - GIT_USER_EMAIL=be-dev@devxserve.local
+      - ALLOW_GIT_PUSH=${ALLOW_GIT_PUSH}
+      - NEXT_ASSET_PREFIX=/be-dev/proxy/3000
+    volumes:
+      - ./workspaces/be-dev:/home/devuser/workspace
+      - /home/devuser/workspace/node_modules
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  project-admin:
+    image: digitalsafety-devxserve:v1
+    container_name: devxserve-project-admin
+    restart: unless-stopped
+    init: true
+    environment:
+      - PASSWORD=${ADMIN_PASSWORD}
+      - ROLE_LABEL=Project Admin
+      - IS_PROJECT_ADMIN=true
+      - LOCK_ADMIN_BRANCH=false
+      - GIT_REPO_URL=${GIT_REPO_URL}
+      - GIT_TOKEN=${GIT_TOKEN}
+      - GIT_BRANCH=project-admin
+      - GIT_USER_NAME=Project Admin
+      - GIT_USER_EMAIL=admin@devxserve.local
+      - ALLOW_GIT_PUSH=true
+      - NEXT_ASSET_PREFIX=/admin/proxy/3000
+    volumes:
+      - ./workspaces/project-admin:/home/devuser/workspace

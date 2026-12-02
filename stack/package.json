@@ -1,0 +1,24 @@
+{
+  "name": "digitalsafetyhsequiz",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "framer-motion": "^14.2.0",
+    "mongodb": "^7.7.0",
+    "next": "16.4.0",
+    "openai": "^7.33.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-icons": "^5.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "tailwindcss": "^4"
+  }
+}

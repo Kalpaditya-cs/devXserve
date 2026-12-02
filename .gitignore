@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+workspaces/
+internal-api-workspace/
+*.log
